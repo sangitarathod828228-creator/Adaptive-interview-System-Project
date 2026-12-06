@@ -121,10 +121,25 @@
     <aside class="sidebar">
       <div class="brand"><div class="brand-mark">P</div><div><strong>PrepPilot <span>AI</span></strong><small>INTERVIEW LAB</small></div></div>
       <div class="nav-label">WORKSPACE</div>
-      <button class="nav-item active" data-page="home"><span>⌂</span> Overview</button>
-      <button class="nav-item" data-page="study"><span>▤</span> Notes & Materials</button>
-      <button class="nav-item" data-page="assessment"><span>◉</span> Assessment</button>
-      <button class="nav-item" data-page="dashboard"><span>▥</span> Progress dashboard</button>
+      <button class="nav-item active" data-page="home">
+  <span>⌂</span> Overview
+</button>
+
+<button class="nav-item" data-page="study">
+  <span>▤</span> Notes & Materials
+</button>
+
+<button class="nav-item" data-page="research">
+  <span>🌐</span> Web Research
+</button>
+
+<button class="nav-item" data-page="assessment">
+  <span>◉</span> Assessment
+</button>
+
+<button class="nav-item" data-page="dashboard">
+  <span>▥</span> Progress dashboard
+</button>
       <div class="sidebar-bottom"><div class="help-icon">?</div><div><b>Ready to improve?</b><small>Practice a little every day.</small></div></div>
     </aside>
 
@@ -415,6 +430,62 @@
 </div>
         </div>
       </section>
+<!-- OLOSTEP WEB RESEARCH -->
+<section class="page" id="research-page">
+
+    <div class="page-intro">
+        <span class="pill">POWERED BY OLOSTEP</span>
+        <h2>AI Web Research</h2>
+        <p>Discover useful information and explore technical topics beyond your study notes.</p>
+    </div>
+
+    <div class="panel research-panel">
+
+        <div class="research-header">
+            <div>
+                <h3>🌐 Research Assistant</h3>
+                <p>What would you like to learn today?</p>
+            </div>
+            <span class="status-dot">Research Ready</span>
+        </div>
+
+        <div class="research-search-area">
+
+            <label for="researchTopic">Enter your research topic</label>
+
+            <div class="research-search-box">
+                <input
+                    type="text"
+                    id="researchTopic"
+                    placeholder="Example: Machine Learning applications..."
+                >
+
+                <button class="btn btn-primary" id="researchBtn">
+                    🔍 Research
+                </button>
+            </div>
+
+        </div>
+
+        <div id="researchMessage" class="message" aria-live="polite"></div>
+
+        <div id="researchResults" class="hidden">
+
+            <div class="research-results-heading">
+                <div>
+                    <span class="pill">SEARCH RESULTS</span>
+                    <h3>Sources & Information</h3>
+                    <p>Explore information retrieved from external sources.</p>
+                </div>
+            </div>
+
+            <div id="researchContent" class="research-results-grid"></div>
+
+        </div>
+
+    </div>
+
+</section>
 
       <section class="page" id="assessment-page">
         <div class="assessment-top"><div><span class="pill">GUIDED ASSESSMENT</span><h2 id="assessmentTitle">Stage 1: MCQ round</h2><p id="assessmentSubtitle">Check your understanding, one question at a time.</p></div><div class="total-score"><small>TOTAL AVAILABLE</small><strong>100 <span>marks</span></strong></div></div>

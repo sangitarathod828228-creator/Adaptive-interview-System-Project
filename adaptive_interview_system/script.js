@@ -2,7 +2,7 @@
 
 const $ = (id) => document.getElementById(id);
 
-const pages = ['home', 'study', 'assessment', 'dashboard'];
+const pages = ['home', 'study', 'research', 'assessment', 'dashboard'];
 
 const stageNames = [
     'MCQ round',
@@ -320,11 +320,12 @@ function showPage(name) {
     });
 
     const titles = {
-        home: 'Good to see you again 👋',
-        study: 'Notes & Materials',
-        assessment: 'Your guided assessment',
-        dashboard: 'Your progress dashboard'
-    };
+    home: 'Good to see you again 👋',
+    study: 'Notes & Materials',
+    research: 'Web Research',
+    assessment: 'Your guided assessment',
+    dashboard: 'Your progress dashboard'
+};
 
     if ($('page-heading')) {
         $('page-heading').textContent = titles[name] || 'PrepPilot AI';
@@ -344,6 +345,130 @@ document.querySelectorAll('.nav-item').forEach(button => {
 document.querySelectorAll('[data-go]').forEach(button => {
     button.addEventListener('click', () => showPage(button.dataset.go));
 });
+
+// OLOSTEP WEB RESEARCH
+
+const researchBtn = $('researchBtn');
+const researchTopic = $('researchTopic');
+const researchMessage = $('researchMessage');
+const researchResults = $('researchResults');
+const researchContent = $('researchContent');
+
+if (researchBtn) {
+    researchBtn.addEventListener('click', async () => {
+
+        const query = researchTopic.value.trim();
+
+        if (!query) {
+            researchMessage.textContent =
+                'Please enter a topic to research.';
+            return;
+        }
+
+        researchBtn.disabled = true;
+        researchBtn.textContent = '⏳ Researching...';
+
+        researchMessage.textContent =
+            'Olostep is searching for relevant information...';
+
+        researchResults.classList.add('hidden');
+        researchContent.replaceChildren();
+
+        try {
+            const response = await fetch('/api/research', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({ query })
+            });
+
+            const data = await response.json();
+
+            if (!response.ok || !data.success) {
+                throw new Error(
+                    data.error || 'Research request failed.'
+                );
+            }
+
+            if (!Array.isArray(data.results) || data.results.length === 0) {
+                researchMessage.textContent =
+                    'No research results were found. Try another topic.';
+                return;
+            }
+
+            data.results.forEach(item => {
+    const card = document.createElement('div');
+    card.className = 'research-result-card';
+
+    const heading = document.createElement('h4');
+    heading.textContent = item.title || 'Untitled source';
+
+    const fullText = item.content || item.description || 'No information available.';
+
+    const preview = document.createElement('p');
+    preview.textContent = fullText.length > 250
+        ? fullText.substring(0, 250) + '...'
+        : fullText;
+
+    card.append(heading, preview);
+
+    // Expandable full content
+    if (item.content && item.content.length > 250) {
+        const details = document.createElement('details');
+
+        const summary = document.createElement('summary');
+        summary.textContent = 'Read more';
+
+        const fullContent = document.createElement('p');
+        fullContent.textContent = item.content;
+
+        details.append(summary, fullContent);
+        card.appendChild(details);
+    }
+
+    // Source link
+    if (item.url) {
+        try {
+            const sourceURL = new URL(item.url);
+
+            if (['https:', 'http:'].includes(sourceURL.protocol)) {
+                const sourceName = document.createElement('small');
+                sourceName.textContent = sourceURL.hostname;
+
+                const link = document.createElement('a');
+                link.href = sourceURL.href;
+                link.textContent = 'Visit original source →';
+                link.target = '_blank';
+                link.rel = 'noopener noreferrer';
+
+                card.append(sourceName, document.createElement('br'), link);
+            }
+        } catch {
+            // Ignore invalid URLs.
+        }
+    }
+
+    researchContent.appendChild(card);
+});
+
+            researchResults.classList.remove('hidden');
+
+            researchMessage.textContent =
+                `Research completed! Found ${data.results.length} sources.`;
+
+        } catch (error) {
+            console.error('Olostep research error:', error);
+
+            researchMessage.textContent =
+                error.message || 'Unable to complete research. Please try again.';
+
+        } finally {
+            researchBtn.disabled = false;
+            researchBtn.textContent = '🔍 Research Topic';
+        }
+    });
+}
 
 if ($('startFromHero')) {
     $('startFromHero').onclick = startAssessment;

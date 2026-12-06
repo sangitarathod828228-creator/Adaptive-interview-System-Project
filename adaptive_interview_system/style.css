@@ -661,3 +661,238 @@
         font-size: 21px;
     }
 }
+/* OLOSTEP WEB RESEARCH */
+
+#research-page .panel {
+    max-width: 900px;
+    padding: 28px;
+}
+
+#research-page .panel-title {
+    margin-bottom: 25px;
+}
+
+#research-page input {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    margin-top: 10px;
+    outline: none;
+    font: inherit;
+    font-size: 13px;
+}
+
+#research-page input:focus {
+    border-color: var(--purple);
+    box-shadow: 0 0 0 3px #6d5ce815;
+}
+
+#research-page label {
+    display: block;
+    font-size: 12px;
+    font-weight: 700;
+    margin-top: 20px;
+}
+
+#researchResults {
+    margin-top: 25px;
+    padding-top: 20px;
+    border-top: 1px solid var(--line);
+}
+
+#researchContent {
+    font-size: 13px;
+    line-height: 1.8;
+    color: var(--ink);
+}
+
+.research-result-card {
+    padding: 16px;
+    margin-top: 13px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: #faf9ff;
+}
+
+.research-result-card h4 {
+    margin: 0 0 8px;
+    font-size: 14px;
+    color: var(--purple);
+}
+
+.research-result-card a {
+    color: var(--purple);
+    font-size: 11px;
+    overflow-wrap: anywhere;
+}
+
+#researchMessage {
+    line-height: 1.7;
+}
+
+@media (max-width: 600px) {
+    #research-page .panel {
+        padding: 18px;
+    }
+}
+/* OLOSTEP WEB RESEARCH - V2 DESIGN */
+
+#research-page .research-panel {
+    max-width: 1000px;
+    padding: 30px;
+}
+
+.research-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 30px;
+}
+
+.research-header h3 {
+    font-size: 20px;
+    margin-bottom: 7px;
+}
+
+.research-header p,
+.research-results-heading p {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.research-search-area label {
+    display: block;
+    font-weight: 700;
+    font-size: 13px;
+    margin-bottom: 10px;
+}
+
+.research-search-box {
+    display: flex;
+    gap: 12px;
+    align-items: stretch;
+}
+
+.research-search-box input {
+    flex: 1;
+    min-width: 0;
+    padding: 15px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    font: inherit;
+    font-size: 13px;
+    outline: none;
+}
+
+.research-search-box input:focus {
+    border-color: var(--purple);
+    box-shadow: 0 0 0 3px #6d5ce815;
+}
+
+.research-search-box button {
+    white-space: nowrap;
+}
+
+#researchMessage {
+    margin-top: 18px;
+    line-height: 1.7;
+    font-size: 13px;
+}
+
+.research-results-heading {
+    margin-top: 30px;
+    margin-bottom: 20px;
+    padding-top: 24px;
+    border-top: 1px solid var(--line);
+}
+
+.research-results-heading h3 {
+    margin: 12px 0 7px;
+    font-size: 19px;
+}
+
+.research-results-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.research-result-card {
+    padding: 20px;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: #faf9ff;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.research-result-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.06);
+}
+
+.research-result-card h4 {
+    font-size: 15px;
+    line-height: 1.5;
+    margin: 0 0 10px;
+    color: var(--purple);
+}
+
+.research-result-card p {
+    font-size: 12px;
+    line-height: 1.8;
+    color: var(--ink);
+    margin-bottom: 15px;
+}
+
+.research-result-card a {
+    display: inline-block;
+    color: var(--purple);
+    font-size: 12px;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.research-result-card a:hover {
+    text-decoration: underline;
+}
+
+@media (max-width: 700px) {
+    #research-page .research-panel {
+        padding: 18px;
+    }
+
+    .research-search-box {
+        flex-direction: column;
+    }
+
+    .research-results-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .research-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}
+/* Expandable research content */
+
+.research-result-card details {
+    margin: 12px 0;
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+.research-result-card summary {
+    color: var(--purple);
+    cursor: pointer;
+    font-weight: 700;
+    margin-bottom: 10px;
+}
+
+.research-result-card small {
+    display: block;
+    margin: 10px 0;
+    color: var(--muted);
+}

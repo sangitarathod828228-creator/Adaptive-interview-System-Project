@@ -9,7 +9,7 @@ const { MongoClient } = require("mongodb");
 const bcrypt = require("bcryptjs");
 const jwt = require("jsonwebtoken");
 
-dotenv.config();
+dotenv.config({ path: require("path").join(__dirname, ".env") });
 
 const app = express();
 
