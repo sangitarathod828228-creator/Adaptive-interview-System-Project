@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PrepPilot AI | Adaptive Interview & Viva</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+</head>
+<body>
+
+ <!-- LOGIN SCREEN -->
+<section id="login-page" class="login-screen">
+  <div class="login-card">
+
+    <div class="login-brand">
+      <div class="brand-mark">P</div>
+      <div>
+        <strong>PrepPilot <span>AI</span></strong>
+        <small>INTERVIEW LAB</small>
+      </div>
+    </div>
+
+    <div class="login-heading">
+      <span class="pill">WELCOME TO PREPPILOT</span>
+      <h1>Prepare smarter.<br><em>Perform better.</em></h1>
+      <p>Your personal AI-powered technical interview and viva preparation space.</p>
+    </div>
+
+    <!-- LOGIN FORM -->
+    <form id="loginForm">
+
+      <label for="loginEmail">Email address</label>
+      <input
+        type="email"
+        id="loginEmail"
+        placeholder="Enter your email"
+        autocomplete="email"
+        required
+      />
+
+      <label for="loginPassword">Password</label>
+      <div class="password-wrap">
+        <input
+          type="password"
+          id="loginPassword"
+          placeholder="Enter your password"
+          autocomplete="current-password"
+          required
+        />
+        <button type="button" id="togglePassword">Show</button>
+      </div>
+
+      <p id="loginError" class="login-error" aria-live="polite"></p>
+
+      <button type="submit" class="btn btn-primary login-submit">
+        Login to PrepPilot →
+      </button>
+    </form>
+
+    <!-- REGISTRATION FORM -->
+    <form id="registerForm" class="hidden">
+
+      <label for="registerName">Student name</label>
+      <input
+        type="text"
+        id="registerName"
+        placeholder="Enter your full name"
+        autocomplete="name"
+        required
+      />
+
+      <label for="registerEmail">Email address</label>
+      <input
+        type="email"
+        id="registerEmail"
+        placeholder="Enter your email"
+        autocomplete="email"
+        required
+      />
+
+      <label for="registerPassword">Create password</label>
+      <input
+        type="password"
+        id="registerPassword"
+        placeholder="Minimum 8 characters"
+        autocomplete="new-password"
+        minlength="8"
+        required
+      />
+
+      <p id="registerError" class="login-error" aria-live="polite"></p>
+
+      <button type="submit" class="btn btn-primary login-submit">
+        Create Account →
+      </button>
+    </form>
+
+    <!-- FORM SWITCH -->
+    <p class="login-note">
+      <span id="switchText">Don't have an account?</span>
+      <button type="button" id="switchAuth" class="auth-switch">
+        Create Account
+      </button>
+    </p>
+
+    <div class="login-divider"><span>OR</span></div>
+
+    <button type="button" id="demoLogin" class="btn btn-outline login-submit">
+      Continue as Demo Student
+    </button>
+
+    <p class="login-note">
+      Demo access is separate from registered student accounts.
+    </p>
+
+  </div>
+</section>
+
+  <div class="app-shell hidden">
+    <aside class="sidebar">
+      <div class="brand"><div class="brand-mark">P</div><div><strong>PrepPilot <span>AI</span></strong><small>INTERVIEW LAB</small></div></div>
+      <div class="nav-label">WORKSPACE</div>
+      <button class="nav-item active" data-page="home"><span>⌂</span> Overview</button>
+      <button class="nav-item" data-page="study"><span>▤</span> Notes & Materials</button>
+      <button class="nav-item" data-page="assessment"><span>◉</span> Assessment</button>
+      <button class="nav-item" data-page="dashboard"><span>▥</span> Progress dashboard</button>
+      <div class="sidebar-bottom"><div class="help-icon">?</div><div><b>Ready to improve?</b><small>Practice a little every day.</small></div></div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <div><div class="eyebrow">YOUR PERSONAL INTERVIEW COACH</div><h1 id="page-heading">Good to see you again 👋</h1></div>
+        <div class="top-actions">
+  <select id="languageMode" aria-label="Language mode">
+    <option value="en">English mode</option>
+    <option value="hinglish">Hinglish mode</option>
+  </select>
+
+  <div class="profile-container">
+    <button type="button" class="avatar" id="userAvatar"
+      aria-label="Open account details" aria-expanded="false">S</button>
+
+    <div class="profile-dropdown hidden" id="profileDropdown">
+      <div class="profile-header">
+        <div class="avatar profile-avatar" id="profileAvatar">S</div>
+        <div>
+          <strong id="profileName">Student</strong>
+          <small id="profileEmail">student@example.com</small>
+        </div>
+      </div>
+
+      <div class="profile-info">
+        <span>Account type</span>
+        <strong>Demo Student</strong>
+      </div>
+
+      <button type="button" id="profileLogout" class="profile-logout">
+        Logout
+      </button>
+    </div>
+  </div>
+</div>
+  <button type="button" id="logoutButton" class="btn btn-outline logout-btn">
+    Logout
+  </button>
+      </header>
+
+      <section class="page active" id="home-page">
+        <div class="hero">
+          <div class="hero-copy"><span class="pill light">AI-POWERED PRACTICE</span><h2>Turn what you know<br>into <em>interview confidence.</em></h2><p>Upload your notes, take a guided 100-mark assessment, and discover exactly where to improve.</p><button class="btn btn-white" id="startFromHero">Start a practice session <span>→</span></button></div>
+          <div class="hero-art"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="hero-card"><div class="spark">✦</div><div class="mini-label">YOUR NEXT LEVEL</div><div class="big-score">100<span> marks</span></div><div class="hero-progress"><i></i></div><small>MCQ · Written · Technical · Speaking</small></div><div class="float-badge">✧ Adaptive learning</div></div>
+        </div>
+                <!-- MENTOR SELECTION -->
+        <div class="mentor-selection">
+          <div class="section-heading">
+            <div>
+              <h2>Choose Your Mentor</h2>
+              <p>Select your personal mentor for practice sessions.</p>
+            </div>
+          </div>
+
+          <div class="mentor-cards">
+
+    <div class="mentor-card selected" data-mentor="ace">
+        <div class="mentor-avatar ace-avatar">
+    <svg viewBox="0 0 160 180" role="img" aria-label="Ace, professional cartoon mentor">
+        <!-- Formal suit -->
+        <path d="M20 180 Q25 110 80 110 Q135 110 140 180" fill="#17233e"/>
+        <path d="M48 119 L80 150 L112 119 L125 180 H35Z" fill="#ffffff"/>
+        <path d="M72 126 L80 145 L88 126 L80 119Z" fill="#6477a8"/>
+
+        <!-- Neck -->
+        <rect x="68" y="88" width="24" height="30" rx="10" fill="#f0c5a9"/>
+
+        <!-- Face -->
+        <ellipse cx="80" cy="69" rx="38" ry="43" fill="#f4cbb2"/>
+
+        <!-- Black hair -->
+        <path d="M42 68 Q30 18 75 16 Q125 10 119 65 L108 47 Q88 58 68 42 Q55 58 42 68Z" fill="#211b2b"/>
+        <path d="M48 58 Q60 38 76 39 Q98 30 115 54" stroke="#211b2b" stroke-width="9" fill="none"/>
+
+        <!-- Eyes and eyebrows -->
+        <path d="M57 62 L75 66 M85 66 L103 62" stroke="#30222b" stroke-width="4"/>
+        <ellipse cx="67" cy="72" rx="4" ry="5" fill="#30222b"/>
+        <ellipse cx="94" cy="72" rx="4" ry="5" fill="#30222b"/>
+
+        <!-- Serious expression -->
+        <path d="M72 91 Q80 88 88 91" stroke="#9b5f62" stroke-width="2.5" fill="none"/>
+    </svg>
+</div>
+        <h3>Ace</h3>
+        <p>Serious, intelligent and professional.</p>
+        <button type="button" onclick="selectMentor('ace')">
+            Select Ace
+        </button>
+    </div>
+
+    <div class="mentor-card" data-mentor="milo">
+        <div class="mentor-avatar milo-avatar">
+    <svg viewBox="0 0 160 180" role="img" aria-label="Milo, cheerful cartoon mentor">
+        <path d="M20 180 Q25 110 80 110 Q135 110 140 180" fill="#b76b32"/>
+        <path d="M48 119 L80 150 L112 119 L125 180 H35Z" fill="#fff4e5"/>
+        <path d="M72 126 L80 145 L88 126 L80 119Z" fill="#d68a45"/>
+        <rect x="68" y="88" width="24" height="30" rx="10" fill="#e8b58f"/>
+        <ellipse cx="80" cy="69" rx="38" ry="42" fill="#edbd99"/>
+        <path d="M42 66 Q32 25 59 28 Q70 5 87 25 Q112 10 119 54 L112 65 Q100 43 85 48 Q63 43 49 67Z" fill="#74442c"/>
+        <path d="M51 54 Q80 42 108 55" stroke="#302a35" stroke-width="8" fill="none"/>
+        <circle cx="62" cy="53" r="16" fill="none" stroke="#34313b" stroke-width="5"/>
+        <circle cx="98" cy="53" r="16" fill="none" stroke="#34313b" stroke-width="5"/>
+        <path d="M48 53 L37 48 M112 53 L123 48" stroke="#34313b" stroke-width="5"/>
+        <path d="M59 77 Q80 103 101 77" stroke="#9d4f48" stroke-width="4" fill="none"/>
+        <circle cx="61" cy="69" r="3" fill="#30232b"/>
+        <circle cx="99" cy="69" r="3" fill="#30232b"/>
+    </svg>
+</div>
+        <h3>Milo</h3>
+        <p>Funny, friendly and encouraging.</p>
+        <button type="button" onclick="selectMentor('milo')">
+            Select Milo
+        </button>
+    </div>
+
+    <div class="mentor-card" data-mentor="nova">
+        <div class="mentor-avatar nova-avatar">
+    <svg viewBox="0 0 160 180" role="img" aria-label="Nova, professional cartoon mentor">
+
+        <!-- Long hair behind shoulders -->
+        <path d="M40 48 Q15 55 28 145 L48 165 L55 85Z" fill="#302044"/>
+        <path d="M120 48 Q145 55 132 145 L112 165 L105 85Z" fill="#302044"/>
+
+        <!-- Formal outfit -->
+        <path d="M20 180 Q25 110 80 110 Q135 110 140 180" fill="#563c91"/>
+        <path d="M52 119 L80 150 L108 119 L120 180 H40Z" fill="#ffffff"/>
+        <path d="M72 125 L80 145 L88 125 L80 117Z" fill="#8b65cb"/>
+
+        <!-- Neck -->
+        <rect x="68" y="88" width="24" height="30" rx="10" fill="#edc0a9"/>
+
+        <!-- Face -->
+        <ellipse cx="80" cy="68" rx="34" ry="42" fill="#f3cdb8"/>
+
+        <!-- Long hair and fringe -->
+        <path d="M45 70 Q32 15 80 15 Q128 15 115 72 L106 47 Q88 57 67 42 Q55 57 45 70Z" fill="#302044"/>
+
+        <!-- Sharp eyebrows -->
+        <path d="M55 61 L76 65 M84 65 L105 61" stroke="#33233e" stroke-width="4"/>
+
+        <!-- Eyes -->
+        <ellipse cx="67" cy="72" rx="4" ry="6" fill="#7950bd"/>
+        <ellipse cx="94" cy="72" rx="4" ry="6" fill="#7950bd"/>
+
+        <!-- Friendly confident smile -->
+        <path d="M69 91 Q80 101 91 91" stroke="#b15c72" stroke-width="3" fill="none"/>
+    </svg>
+</div>
+        <h3>Nova</h3>
+        <p>Supportive, friendly and expressive.</p>
+        <button type="button" onclick="selectMentor('nova')">
+            Select Nova
+        </button>
+    </div>
+
+</div>
+        </div>
+        <!-- END MENTOR SELECTION -->
+        <div class="section-heading"><div><h2>Your preparation space</h2><p>Everything you need, in one guided flow.</p></div><span class="muted">5 stages · 100 marks</span></div>
+        <div class="feature-grid">
+          <article class="feature-card"><div class="feature-icon purple">▤</div><h3>Learn from your notes</h3><p>Paste study notes or upload a PDF to build your practice material.</p><span class="card-link" data-go="study">Add notes ↗</span></article>
+          <article class="feature-card"><div class="feature-icon blue">◉</div><h3>Adaptive MCQs</h3><p>Answer one question at a time, with a score for each correct answer.</p><span class="card-link" data-go="assessment">Start assessment ↗</span></article>
+          <article class="feature-card"><div class="feature-icon orange">⌘</div><h3>Technical thinking</h3><p>Write answers, explain your logic, and practise interview reasoning.</p><span class="card-link" data-go="assessment">Practise now ↗</span></article>
+          <article class="feature-card"><div class="feature-icon green">▥</div><h3>Know your progress</h3><p>Review your marks, strengths, and the topics that need more practice.</p><span class="card-link" data-go="dashboard">View dashboard ↗</span></article>
+        </div>
+        <div class="section-heading stage-heading"><div><h2>Your 100-mark journey</h2><p>Complete each stage in order to finish your session.</p></div></div>
+        <div class="journey">
+          <div class="journey-step"><div class="step-number">01</div><div><b>MCQ round</b><small>Quick concept check</small></div><strong>20 marks</strong></div>
+          <div class="journey-step"><div class="step-number">02</div><div><b>Written answers</b><small>Explain concepts clearly</small></div><strong>25 marks</strong></div>
+          <div class="journey-step"><div class="step-number">03</div><div><b>Technical reasoning</b><small>Logic and problem-solving</small></div><strong>25 marks</strong></div>
+          <div class="journey-step"><div class="step-number">04</div><div><b>Speaking mock interview</b><small>Practise speaking aloud</small></div><strong>20 marks</strong></div>
+          <div class="journey-step"><div class="step-number">05</div><div><b>Trap questions</b><small>Careful, confident answers</small></div><strong>10 marks</strong></div>
+        </div>
+      </section>
+
+      <section class="page" id="study-page">
+        <div class="page-intro"><span class="pill">STEP 1 · PREPARE</span><h2>Bring your learning material</h2><p>Add notes or upload a PDF. The prototype extracts text from text-based PDFs and uses your notes to personalise questions where possible.</p></div>
+        <div class="study-layout">
+          <div class="panel">
+    <div class="panel-title">
+        <div>
+            <h3>Your study notes</h3>
+            <p>Paste class notes, topic summaries, or interview material.</p>
+        </div>
+        <span class="status-dot">● Saved locally</span>
+    </div>
+
+    <textarea
+        id="notesInput"
+        placeholder="Example: DBMS is a software system used to create, store, retrieve and manage data..."
+    ></textarea>
+
+    <div class="input-row">
+        <label class="upload-btn" for="pdfInput">＋ Upload PDF</label>
+        <input type="file" id="pdfInput" accept="application/pdf,.pdf" />
+        <span id="fileStatus">No PDF selected</span>
+    </div>
+
+    <div class="panel-actions">
+        <button class="btn btn-primary" id="saveNotes">Save notes</button>
+        <button class="btn btn-outline" id="clearNotes">Clear</button>
+    </div>
+
+    <div id="notesMessage" class="message" aria-live="polite"></div>
+</div>
+
+<!-- GENERATE NOTES -->
+<div class="panel">
+    <div class="panel-title">
+        <div>
+            <h3>✨ AI Notes Generator</h3>
+            <p>Convert your study material into organised, easy-to-understand notes.</p>
+        </div>
+    </div>
+
+    <input
+        type="text"
+        id="notesTopic"
+        placeholder="Enter topic (e.g. Database Management System)"
+    />
+
+    <div class="panel-actions">
+        <button class="btn btn-primary" id="generateNotesBtn">
+            ✨ Generate Notes
+        </button>
+    </div>
+
+    <div id="generatedNotesMessage" class="message" aria-live="polite"></div>
+
+    <div id="generatedNotesResult" class="hidden">
+        <h3>Generated Notes</h3>
+        <div id="generatedNotesContent"></div>
+
+        <button class="btn btn-outline" id="useGeneratedNotes">
+            Use these notes in my study material
+        </button>
+    </div>
+</div>
+ 
+
+<!-- GENERATE PRACTICE QUESTIONS -->
+<div class="panel">
+    <div class="panel-title">
+        <div>
+            <h3>📝 Practice Question Generator</h3>
+            <p>Create additional questions from your study notes.</p>
+        </div>
+    </div>
+
+    <label for="practiceDifficulty">Select difficulty</label>
+
+    <select id="practiceDifficulty">
+        <option value="easy">Easy</option>
+        <option value="medium" selected>Medium</option>
+        <option value="hard">Hard</option>
+    </select>
+
+    <label for="practiceQuestionCount">Number of questions</label>
+
+    <select id="practiceQuestionCount">
+        <option value="5">5 Questions</option>
+        <option value="10" selected>10 Questions</option>
+        <option value="15">15 Questions</option>
+    </select>
+
+    <div class="panel-actions">
+        <button class="btn btn-primary" id="generatePracticeBtn">
+            ✨ Generate Practice Questions
+        </button>
+    </div>
+
+    <div id="practiceMessage" class="message" aria-live="polite"></div>
+
+    <div id="practiceQuestionsResult" class="hidden"></div>
+</div>
+          <div class="panel material-panel"><div class="material-icon">✦</div><h3>How your notes are used</h3><ul><li>Extract readable text from uploaded PDFs.</li><li>Use note keywords to help shape practice questions.</li><li>Keep your assessment in a step-by-step sequence.</li><li>Show scores and topic-level feedback at the end.</li></ul><div class="privacy-note">
+  Your notes are stored in this browser. When you generate practice questions,
+  the notes are sent to the AI backend for processing.
+</div>
+</div>  <!-- closes material-panel -->
+
+</div>  <!-- closes study-layout -->
+</section>  <!-- closes study-page -->
+<button class="btn btn-primary full" id="continueAssessment">
+  Continue to assessment →
+</button>
+</div>
+        </div>
+      </section>
+
+      <section class="page" id="assessment-page">
+        <div class="assessment-top"><div><span class="pill">GUIDED ASSESSMENT</span><h2 id="assessmentTitle">Stage 1: MCQ round</h2><p id="assessmentSubtitle">Check your understanding, one question at a time.</p></div><div class="total-score"><small>TOTAL AVAILABLE</small><strong>100 <span>marks</span></strong></div></div>
+        <div class="progress-track"><div id="overallProgress"></div></div>
+        <div class="assessment-layout">
+          <div class="question-panel panel">
+            <div class="question-meta"><span id="stageLabel">STAGE 1 OF 5</span><span id="questionCounter">QUESTION 1</span></div>
+            <div class="question-progress"><div id="stageProgress"></div></div>
+
+<!-- SPEAKING TEST MENTOR -->
+<div id="speakingMentor" class="speaking-mentor hidden">
+    <div class="mentor-avatar" id="speakingMentorAvatar">🧑‍💼</div>
+    <div>
+        <h3 id="speakingMentorName">Ace</h3>
+        <p>Your personal interview mentor</p>
+    </div>
+</div>
+<!-- END SPEAKING TEST MENTOR -->
+
+<div id="questionContent"></div>
+            <div id="feedback" class="feedback" aria-live="polite"></div>
+            <div class="question-actions"><button class="btn btn-outline" id="backQuestion">← Back</button><button class="btn btn-primary" id="submitAnswer">Submit answer</button><button class="btn btn-primary hidden" id="nextQuestion">Next →</button></div>
+          </div>
+          <aside class="panel session-panel"><div class="session-symbol">✦</div><h3>Session guide</h3><p>Complete every stage in order. Your results are shown after the final stage.</p><div class="stage-list" id="stageList"></div><div class="session-tip"><b>💡 Interview tip</b><p>Explain your reasoning, not just your final answer. Clear thinking matters.</p></div><button class="btn btn-outline full" id="exitAssessment">Save & exit to overview</button></aside>
+        </div>
+      </section>
+
+      <section class="page" id="dashboard-page">
+        <div class="page-intro"><span class="pill">YOUR RESULTS</span><h2>Progress dashboard</h2><p>A clear view of your practice performance and next steps.</p></div>
+        <div id="dashboardEmpty" class="empty-state panel"><div class="empty-illustration">▥</div><h3>Your progress will appear here</h3><p>Complete the guided assessment to see your score, strengths, and areas to improve.</p><button class="btn btn-primary" id="startFromDashboard">Start assessment</button></div>
+        <div id="dashboardResults" class="hidden">
+          <div class="result-hero"><div><span class="pill light">SESSION COMPLETE</span><h2>Every attempt is progress.</h2><p id="resultMessage">Your practice results are ready.</p></div><div class="result-score"><strong id="finalScore">0</strong><span>/ 100</span></div></div>
+          <div class="stats-grid"><div class="stat-card"><small>OVERALL SCORE</small><strong id="percentScore">0%</strong><span>of total marks</span></div><div class="stat-card"><small>STAGES COMPLETED</small><strong>5/5</strong><span>guided stages</span></div><div class="stat-card"><small>QUESTIONS ANSWERED</small><strong id="answeredCount">0</strong><span>across all stages</span></div></div>
+          <div class="results-grid">
+    <div class="panel">
+        <h3>Stage performance</h3>
+        <p class="muted">Your marks by assessment stage.</p>
+        <div id="stageResults"></div>
+    </div>
+
+    <div class="panel">
+        <h3>Strengths & focus areas</h3>
+        <div id="strengths"></div>
+        <div id="weaknesses"></div>
+    </div>
+</div>
+
+<!-- MCQ ANSWER REVIEW -->
+<div class="panel mcq-review-panel">
+    <h3>MCQ Answer Review</h3>
+    <p class="muted">
+        Review your selected answers, correct answers, and explanations.
+    </p>
+    <div id="mcqReviewList"></div>
+</div>
+<div class="panel next-steps">
+    <h3>Your recommended next steps</h3>
+    <ol id="recommendations"></ol>
+    <button class="btn btn-primary" id="retakeAssessment">
+        Practise again ↻
+    </button>
+</div>
+        </div>
+      </section>
+      <footer class="main-footer">
+    <div class="footer-content">
+        <div class="footer-brand">
+            <h2>PrepPilot<span> AI</span></h2>
+            <p>Your journey to confident learning starts here.</p>
+        </div>
+
+        <div class="footer-tagline">
+            <span>Learn smarter.</span>
+            <span>Think sharper.</span>
+            <span>Achieve more.</span>
+        </div>
+    </div>
+
+    <div class="footer-bottom">
+        <p>© 2026 PrepPilot AI. All rights reserved.</p>
+        <p>Built for the next generation of learners.</p>
+    </div>
+</footer>
+
+</main>
+</div>
+<script src="script.js"></script>
+</body>
+</html>
